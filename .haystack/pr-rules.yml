@@ -1,0 +1,89 @@
+rules:
+  - id: "implement-pipeline-stage-via-traits"
+    name: "Implement pipeline stages through framework traits"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Add new Rust pipeline components by implementing the appropriate candidate-pipeline trait and placing stage logic in its core method instead of ad-hoc orchestration code."
+    llm:
+      prompt: "Add new Rust pipeline components by implementing the appropriate candidate-pipeline trait and placing stage logic in its core method instead of ad-hoc orchestration code."
+  - id: "use-run-wrapper-instrumentation"
+    name: "Rely on stage run wrappers"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Do not duplicate manual tracing or stats plumbing inside pipeline components because instrumentation and metrics are provided by the trait run wrappers."
+    llm:
+      prompt: "Do not duplicate manual tracing or stats plumbing inside pipeline components because instrumentation and metrics are provided by the trait run wrappers."
+  - id: "preserve-hydrator-scorer-cardinality"
+    name: "Preserve candidate alignment in hydrators and scorers"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Hydrator and Scorer implementations must return outputs with exactly the same length and positional alignment as the input candidate list."
+    llm:
+      prompt: "Hydrator and Scorer implementations must return outputs with exactly the same length and positional alignment as the input candidate list."
+  - id: "filter-stage-owns-removal"
+    name: "Keep candidate removal in filters"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Do not drop candidates in Hydrator or Scorer implementations; candidate removal must be implemented in Filter stages returning kept and removed partitions."
+    llm:
+      prompt: "Do not drop candidates in Hydrator or Scorer implementations; candidate removal must be implemented in Filter stages returning kept and removed partitions."
+  - id: "use-cachedhydrator-for-cache-enrichment"
+    name: "Use CachedHydrator for cache-backed enrichment"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "When enrichment logic depends on cache keys and values, implement the CachedHydrator contract instead of open-coding cache handling in a plain Hydrator."
+    llm:
+      prompt: "When enrichment logic depends on cache keys and values, implement the CachedHydrator contract instead of open-coding cache handling in a plain Hydrator."
+  - id: "register-new-components-in-modules"
+    name: "Register new pipeline components in module registries"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When adding a component file under sources, filters, scorers, selectors, side_effects, or candidate_hydrators, update the corresponding mod.rs exports so it can be wired into pipelines."
+    llm:
+      prompt: "When adding a component file under sources, filters, scorers, selectors, side_effects, or candidate_hydrators, update the corresponding mod.rs exports so it can be wired into pipelines."
+  - id: "assemble-pipelines-with-trait-objects"
+    name: "Assemble pipelines with boxed trait objects"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Construct home-mixer pipelines using Box<dyn Trait> stage vectors (and Arc-wrapped side effect vectors) rather than bespoke concrete containers."
+    llm:
+      prompt: "Construct home-mixer pipelines using Box<dyn Trait> stage vectors (and Arc-wrapped side effect vectors) rather than bespoke concrete containers."
+  - id: "implement-grox-tasks-as-classmethods"
+    name: "Implement Grox tasks as class-based classmethods"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Define Grox tasks as Task subclasses using classmethod execution hooks instead of instance-method or free-function task implementations."
+    llm:
+      prompt: "Define Grox tasks as Task subclasses using classmethod execution hooks instead of instance-method or free-function task implementations."
+  - id: "keep-plan-task-keys-valid"
+    name: "Keep plan dependency keys consistent"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "In Grox plans, ensure TASK_DEPENDENCIES only references keys declared in TASKS and update both maps together when adding or renaming tasks."
+    llm:
+      prompt: "In Grox plans, ensure TASK_DEPENDENCIES only references keys declared in TASKS and update both maps together when adding or renaming tasks."
+  - id: "use-task-exec-wrapper-for-control-flow"
+    name: "Use Task.exec wrapper for retry and skip"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Implement task control flow with TaskStopExecution and shared Task.exec behavior rather than custom retry or skip loops inside individual tasks."
+    llm:
+      prompt: "Implement task control flow with TaskStopExecution and shared Task.exec behavior rather than custom retry or skip loops inside individual tasks."
+  - id: "centralize-service-config-in-startup"
+    name: "Centralize service configuration at startup"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Initialize Rust services via XServiceBuilder with injected config and clients, and avoid scattered direct environment reads in business modules."
+    llm:
+      prompt: "Initialize Rust services via XServiceBuilder with injected config and clients, and avoid scattered direct environment reads in business modules."
